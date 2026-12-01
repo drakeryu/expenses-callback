@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Έξοδα — επιστροφή από την τράπεζα</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #101514; color: #e8eeec; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+    main { max-width: 420px; padding: 24px; }
+    h1 { font-size: 20px; }
+    p { color: #93a19d; }
+    a.btn { display: inline-block; margin-top: 12px; padding: 14px 22px; border-radius: 12px;
+      background: #2dd4bf; color: #062c28; font-weight: 600; text-decoration: none; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Επιστροφή στην εφαρμογή «Έξοδα»…</h1>
+    <p id="text">Αν η εφαρμογή δεν ανοίξει μόνη της, πάτησε το κουμπί.</p>
+    <a class="btn" id="open" href="#" hidden>Άνοιγμα εφαρμογής</a>
+  </main>
+  <script>
+    // Η σελίδα δεν αποθηκεύει και δεν στέλνει τίποτα. Περνά μόνο τις παραμέτρους της τράπεζας στην εφαρμογή.
+    (function () {
+      var query = location.search;
+      var open = document.getElementById('open');
+      if (!/[?&](code|error)=/.test(query)) {
+        document.getElementById('title').textContent = 'Έξοδα';
+        document.getElementById('text').textContent =
+          'Προσωπική εφαρμογή παρακολούθησης εξόδων. Αυτή η σελίδα χρησιμοποιείται μόνο για την επιστροφή από τη σύνδεση με την τράπεζα. Δεν συλλέγει και δεν αποθηκεύει δεδομένα.';
+        return;
+      }
+      var target = 'exoda://callback' + query;
+      open.href = target;
+      open.hidden = false;
+      // Καθαρίζει τον κωδικό από τη γραμμή διευθύνσεων και το ιστορικό του browser.
+      history.replaceState(null, '', location.pathname);
+      location.href = target;
+    })();
+  </script>
+</body>
+</html>
